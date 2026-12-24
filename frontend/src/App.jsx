@@ -16,7 +16,7 @@ import AdminOverview from './pages/AdminOverview';
 import AdminAllComplaints from './pages/AdminAllComplaints';
 import AdminEscalations from './pages/AdminEscalations';
 import AdminDepartments from './pages/AdminDepartments';
-const Profile = () => <div>Profile placeholder</div>;
+import Profile from './pages/Profile';
 
 const AuthLayout = () => {
   const { user } = useAuth();
