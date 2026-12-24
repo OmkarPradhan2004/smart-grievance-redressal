@@ -12,10 +12,10 @@ import NewComplaint from './pages/NewComplaint';
 import ComplaintDetail from './pages/ComplaintDetail';
 import OfficerQueue from './pages/OfficerQueue';
 import UpdateComplaint from './pages/UpdateComplaint';
-const AdminOverview = () => <div>Admin Overview placeholder</div>;
-const AdminAllComplaints = () => <div>Admin All Complaints placeholder</div>;
-const AdminEscalations = () => <div>Admin Escalations placeholder</div>;
-const AdminDepartments = () => <div>Admin Departments placeholder</div>;
+import AdminOverview from './pages/AdminOverview';
+import AdminAllComplaints from './pages/AdminAllComplaints';
+import AdminEscalations from './pages/AdminEscalations';
+import AdminDepartments from './pages/AdminDepartments';
 const Profile = () => <div>Profile placeholder</div>;
 
 const AuthLayout = () => {
