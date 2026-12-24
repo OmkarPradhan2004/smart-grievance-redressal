@@ -4,10 +4,9 @@ import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import RouteGuard from './components/RouteGuard';
 
-// Placeholder pages — will be replaced by Tasks 3-7
-const Landing = () => <div>Landing page placeholder</div>;
-const Login = () => <div>Login page placeholder</div>;
-const Register = () => <div>Register page placeholder</div>;
+import Landing from './pages/Landing';
+import Login from './pages/Login';
+import Register from './pages/Register';
 const CitizenDashboard = () => <div>Citizen Dashboard placeholder</div>;
 const NewComplaint = () => <div>New Complaint placeholder</div>;
 const ComplaintDetail = () => <div>Complaint Detail placeholder</div>;
