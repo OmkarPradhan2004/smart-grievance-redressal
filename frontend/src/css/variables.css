@@ -1,0 +1,39 @@
+/* Design system tokens — from approved wireframes (04_UIUX_Design_Brief.md) */
+:root {
+  /* Colors */
+  --primary: #1B4D89;        /* Civic Blue */
+  --primary-hover: #153f6e;
+  --secondary: #1D7A74;      /* Teal */
+  --success: #2E8B57;        /* Resolved */
+  --warning: #D98E04;        /* Under Review / In Progress */
+  --danger: #C0392B;         /* Rejected / Escalated */
+  --bg: #F5F7FA;             /* Off-white page background */
+  --text: #2B2F33;           /* Charcoal body text */
+  --muted: #6B7280;
+  --border: #D7DEE6;
+  --card: #FFFFFF;
+  --sidebar: #FFFFFF;
+
+  /* Spacing (8px grid) */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+
+  /* Border radius */
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-pill: 12px;
+  --radius-circle: 50%;
+
+  /* Shadows */
+  --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+
+  /* Layout */
+  --maxw: 1200px;
+  --sidebar-width: 230px;
+
+  /* Z-index */
+  --z-navbar: 10;
+  --z-toast: 50;
+}
