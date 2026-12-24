@@ -28,12 +28,21 @@
 
   /* Shadows */
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
 
   /* Layout */
   --maxw: 1200px;
   --sidebar-width: 230px;
+  --container-padding: 20px;
+
+  /* Breakpoints */
+  --bp-mobile: 480px;
+  --bp-tablet: 768px;
+  --bp-desktop: 1024px;
 
   /* Z-index */
   --z-navbar: 10;
   --z-toast: 50;
+  --z-modal: 100;
+  --z-mobile-menu: 20;
 }

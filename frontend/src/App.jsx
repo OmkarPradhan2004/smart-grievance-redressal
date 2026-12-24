@@ -3,6 +3,7 @@ import { AuthProvider, useAuth } from './context/AuthContext';
 import Navbar from './components/Navbar';
 import Sidebar from './components/Sidebar';
 import RouteGuard from './components/RouteGuard';
+import Footer from './components/Footer';
 
 import Landing from './pages/Landing';
 import Login from './pages/Login';
@@ -113,6 +114,7 @@ const AuthLayout = () => {
           </Routes>
         </main>
       </div>
+      <Footer />
     </div>
   );
 };

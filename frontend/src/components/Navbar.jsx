@@ -1,12 +1,15 @@
+import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
 const Navbar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   const handleLogout = () => {
     logout();
+    setMobileOpen(false);
     navigate('/login');
   };
 
@@ -29,32 +32,89 @@ const Navbar = () => {
   const links = roleLinks[user?.role] || [];
 
   return (
-    <nav className="navbar">
-      <div className="brand">
-        <div className="dot"></div>
-        Smart Grievance Redressal
-      </div>
-      <div className="nav-right">
-        {links.map((link) => (
-          <Link key={link.path} to={link.path} className="nav-item">
-            {link.label}
+    <>
+      <nav className="navbar">
+        <div className="brand">
+          <div className="dot"></div>
+          Smart Grievance Redressal
+        </div>
+        <div className="nav-right">
+          {links.map((link) => (
+            <Link key={link.path} to={link.path} className="nav-item">
+              {link.label}
+            </Link>
+          ))}
+          <Link to="/profile" className="nav-item">
+            Profile
           </Link>
-        ))}
-        <Link to="/profile" className="nav-item">
-          Profile
-        </Link>
-        <button
-          onClick={handleLogout}
-          className="nav-item"
-          style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', padding: 0, font: 'inherit' }}
-        >
-          Sign out
-        </button>
-        <span className="user-chip">
-          {user?.name} &middot; <b>{user?.role}</b>
-        </span>
-      </div>
-    </nav>
+          <button
+            onClick={handleLogout}
+            className="nav-item"
+            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', padding: 0, font: 'inherit' }}
+          >
+            Sign out
+          </button>
+          <span className="user-chip">
+            {user?.name} &middot; <b>{user?.role}</b>
+          </span>
+          <button
+            className="mobile-menu-toggle"
+            onClick={() => setMobileOpen(!mobileOpen)}
+            aria-label="Toggle menu"
+          >
+            ≡
+          </button>
+        </div>
+      </nav>
+
+      <div className={`mobile-nav-overlay ${mobileOpen ? 'open' : ''}`} onClick={() => setMobileOpen(false)} />
+      <nav className={`mobile-nav ${mobileOpen ? 'open' : ''}`}>
+        <div className="mobile-nav-close">
+          <div style={{ fontWeight: 700, fontSize: 14, color: '#2B2F33' }}>Menu</div>
+          <button
+            onClick={() => setMobileOpen(false)}
+            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: '#6B7280' }}
+          >
+            ✕
+          </button>
+        </div>
+        <ul>
+          {links.map((link) => (
+            <li key={link.path}>
+              <Link
+                to={link.path}
+                onClick={() => setMobileOpen(false)}
+                className={mobileOpen ? '' : ''}
+                style={{ textDecoration: 'none', display: 'block', width: '100%' }}
+              >
+                {link.label}
+              </Link>
+            </li>
+          ))}
+          <li>
+            <Link
+              to="/profile"
+              onClick={() => setMobileOpen(false)}
+              style={{ textDecoration: 'none', display: 'block', width: '100%' }}
+            >
+              Profile
+            </Link>
+          </li>
+          <li>
+            <button
+              onClick={handleLogout}
+              style={{
+                background: 'none', border: 'none', cursor: 'pointer', fontSize: 14,
+                fontWeight: 500, width: '100%', textAlign: 'left', color: '#6B7280',
+                display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px',
+              }}
+            >
+              Sign out
+            </button>
+          </li>
+        </ul>
+      </nav>
+    </>
   );
 };
 
