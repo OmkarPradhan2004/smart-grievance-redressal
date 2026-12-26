@@ -35,16 +35,10 @@ const OfficerQueue = () => {
   const filters = ['All', 'New', 'Under review', 'In progress'];
 
   return (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <h3 style={{ fontSize: 14, fontWeight: 700, color: '#2B2F33' }}>
-          Roads & Infrastructure
-        </h3>
-        <span style={{
-          fontSize: 10, padding: '2px 8px', borderRadius: 10, background: '#E3E9F0', color: '#1B4D89', fontWeight: 700,
-        }}>
-          Officer queue
-        </span>
+    <div className="page">
+      <div className="sec-head">
+        <h3>Roads & Infrastructure</h3>
+        <span className="tag">Officer queue</span>
       </div>
 
       <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
@@ -77,19 +71,13 @@ const OfficerQueue = () => {
               <td>
                 <b>{c.title}</b>
                 <br />
-                <span style={{ fontSize: 11, color: '#6B7280' }}>{c.department}</span>
+                <span className="chip-inline" style={{ background: 'var(--border)', color: '#3B5066' }}>
+                  Roads
+                </span>
               </td>
               <td>{c.citizen}</td>
               <td>
-                <span style={{
-                  background: '#E7F0EF',
-                  color: '#156A62',
-                  fontSize: 11,
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  padding: '2px 9px',
-                  borderRadius: 10,
-                }}>
+                <span className="chip-inline" style={{ background: '#E7F0EF', color: '#156A62' }}>
                   Roads
                 </span>
               </td>
@@ -107,7 +95,7 @@ const OfficerQueue = () => {
         </tbody>
       </table>
 
-      <div style={{ marginTop: 8, fontSize: 11, color: '#6B7280' }}>
+      <div style={{ marginTop: 8, fontSize: 11, color: 'var(--muted)' }}>
         You can only see complaints assigned to <b>Roads & Infrastructure</b>.
       </div>
     </div>

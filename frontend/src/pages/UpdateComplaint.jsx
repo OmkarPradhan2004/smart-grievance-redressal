@@ -24,7 +24,7 @@ const UpdateComplaint = () => {
 
   const history = [
     { id: 1, status: 'SUBMITTED', date: '12 Dec', body: 'Filed and routed to Roads & Infrastructure.' },
-    { id: 2, status: 'UNDER_REVIEW', date: '13 Dec', body: 'Reviewing citizen\'s complaint.', remarks: 'Note: inspection planned for tomorrow.' },
+    { id: 2, status: 'UNDER_REVIEW', date: '13 Dec', body: "Reviewing citizen's complaint.", remarks: 'Note: inspection planned for tomorrow.' },
   ];
 
   const [newStatus, setNewStatus] = useState('UNDER_REVIEW');
@@ -36,54 +36,37 @@ const UpdateComplaint = () => {
   };
 
   return (
-    <div style={{ display: 'flex', gap: 14 }}>
-      <div style={{ flex: '0 0 540px' }}>
-        <div
-          style={{
-            background: '#fff',
-            border: '1px solid #D7DEE6',
-            borderRadius: 7,
-            padding: 14,
-            marginBottom: 12,
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            gap: 12,
-            flexWrap: 'wrap',
-          }}
-        >
-          <div>
-            <h4 style={{ fontSize: 16, fontWeight: 700, marginBottom: 3 }}>
-              {complaint.title}
-            </h4>
-            <div style={{ fontSize: 11, color: '#6B7280', marginBottom: 3 }}>
-              Citizen: {complaint.citizen} &nbsp; &middot; &nbsp; {complaint.category}
+    <div className="two-col">
+      <div>
+        <div className="card compact">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
+            <div>
+              <h4 style={{ fontSize: 16, fontWeight: 700, marginBottom: 3, color: 'var(--text)' }}>
+                {complaint.title}
+              </h4>
+              <div className="meta">Citizen: {complaint.citizen} &nbsp; &middot; &nbsp; {complaint.category}</div>
+              <div className="meta">Location: {complaint.location} &nbsp; &middot; &nbsp; Filed: {complaint.filed}</div>
             </div>
-            <div style={{ fontSize: 11, color: '#6B7280', marginBottom: 3 }}>
-              Location: {complaint.location} &nbsp; &middot; &nbsp; Filed: {complaint.filed}
-            </div>
+            <StatusBadge status={complaint.status} />
           </div>
-          <StatusBadge status={complaint.status} />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ fontSize: 12, color: '#2B2F33', marginBottom: 8 }}>
+            <p style={{ fontSize: 12, color: 'var(--text)', marginBottom: 8 }}>
               {complaint.description}
             </p>
-            <div style={{ fontSize: 11, color: '#6B7280', fontWeight: 600, marginBottom: 8 }}>
+            <div style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600, marginBottom: 8 }}>
               Citizen's files:
             </div>
-            <div
-              style={{
-                border: '1px dashed #D7DEE6',
-                borderRadius: 6,
-                padding: 8,
-                background: '#FAFBFC',
-              }}
-            >
+            <div style={{
+              border: '1px dashed var(--border)',
+              borderRadius: 6,
+              padding: 8,
+              background: '#FAFBFC',
+            }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                <span style={{ fontSize: 22, color: '#6B7280' }}>&#8593;</span>
+                <span style={{ fontSize: 22, color: 'var(--muted)' }}>&#8593;</span>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: 12 }}>{complaint.documents[0].name}</div>
-                  <div style={{ fontSize: 10, color: '#6B7280' }}>
+                  <div style={{ fontSize: 10, color: 'var(--muted)' }}>
                     {complaint.documents[0].type} &bull; {complaint.documents[0].size}
                   </div>
                 </div>
@@ -93,27 +76,17 @@ const UpdateComplaint = () => {
         </div>
       </div>
 
-      <div style={{ flex: 1 }}>
-        <div
-          style={{
-            background: '#F4F7FA',
-            border: '1px solid #D7DEE6',
-            borderRadius: 7,
-            padding: 16,
-            marginTop: 18,
-          }}
-        >
+      <div>
+        <div className="panel">
           <h4 style={{
             fontSize: 13, fontWeight: 800, textTransform: 'uppercase', letterSpacing: 0.3,
-            color: '#1B4D89', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 7,
+            color: 'var(--primary)', marginBottom: 12, display: 'flex', alignItems: 'center', gap: 7,
           }}>
             Change status
           </h4>
           <form onSubmit={handleSave} noValidate>
-            <div style={{ marginBottom: 16 }}>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#2B2F33' }}>
-                New status <span style={{ color: '#C0392B', marginLeft: 1 }}>*</span>
-              </label>
+            <div className="form-row">
+              <label>New status <span className="req">*</span></label>
               <select
                 className="form-control"
                 value={newStatus}
@@ -125,10 +98,8 @@ const UpdateComplaint = () => {
                 <option value="REJECTED">Rejected</option>
               </select>
             </div>
-            <div style={{ marginBottom: 16 }}>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#2B2F33' }}>
-                Remarks
-              </label>
+            <div className="form-row" style={{ gridColumn: '1 / -1' }}>
+              <label>Remarks</label>
               <textarea
                 className="form-control"
                 rows={3}
@@ -148,14 +119,10 @@ const UpdateComplaint = () => {
           </form>
         </div>
 
-        <div style={{ marginTop: 18 }}>
-          <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-            <h3 style={{ fontSize: 14, fontWeight: 700, color: '#2B2F33' }}>History</h3>
-            <span style={{
-              fontSize: 10, padding: '2px 8px', borderRadius: 10, background: '#D7DEE6', color: '#6B7280',
-            }}>
-              Timeline
-            </span>
+        <div className="ab-section" style={{ marginTop: 18 }}>
+          <div className="sec-head">
+            <h3>History</h3>
+            <span className="tag">Timeline</span>
           </div>
           <StatusTimeline history={history} />
         </div>

@@ -32,63 +32,31 @@ const CitizenDashboard = () => {
   const navigate = useNavigate();
 
   const stats = [
-    { num: 12, label: 'Total complaints' },
-    { num: 4, label: 'Pending / review', color: '#D98E04' },
-    { num: 6, label: 'Resolved', color: '#2E8B57' },
-    { num: 2, label: 'Escalated', color: '#C0392B' },
+    { num: 12, label: 'Total complaints', color: 'var(--primary)' },
+    { num: 4, label: 'Pending / review', color: 'var(--warning)' },
+    { num: 6, label: 'Resolved', color: 'var(--success)' },
+    { num: 2, label: 'Escalated', color: 'var(--danger)' },
   ];
 
   return (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <h3 style={{ fontSize: 14, fontWeight: 700, color: '#2B2F33' }}>{user?.name}</h3>
-        <span style={{
-          fontSize: 10, padding: '2px 8px', borderRadius: 10, background: '#E3E9F0', color: '#1B4D89', fontWeight: 700,
-        }}>
-          Dashboard
-        </span>
+    <div className="page">
+      <div className="sec-head">
+        <h3>{user?.name}</h3>
+        <span className="tag">Dashboard</span>
       </div>
 
-      <div
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(4, 1fr)',
-          gap: 12,
-          marginBottom: 18,
-        }}
-      >
+      <div className="stat-grid">
         {stats.map((stat, i) => (
-          <div
-            key={i}
-            style={{
-              background: '#fff',
-              border: '1px solid #D7DEE6',
-              borderRadius: 7,
-              padding: 16,
-            }}
-          >
-            <div
-              style={{
-                fontSize: 22,
-                fontWeight: 800,
-                color: stat.color || '#1B4D89',
-                lineHeight: 1.1,
-              }}
-            >
-              {stat.num}
-            </div>
-            <div style={{ fontSize: 12, color: '#6B7280', marginTop: 3 }}>
-              <b>{stat.label}</b>
-            </div>
+          <div key={i} className="stat">
+            <div className="num" style={{ color: stat.color }}>{stat.num}</div>
+            <div className="lbl"><b>{stat.label}</b></div>
           </div>
         ))}
       </div>
 
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 12 }}>
-        <h3 style={{ fontSize: 14, fontWeight: 700, color: '#2B2F33' }}>Recent complaints</h3>
-        <Link to="#" className="link">
-          View all
-        </Link>
+      <div className="sec-head" style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+        <h3>Recent complaints</h3>
+        <Link to="#" className="link btn-ghost btn-sm">View all</Link>
       </div>
 
       {mockComplaints.map((c) => (

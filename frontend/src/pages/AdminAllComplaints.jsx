@@ -42,14 +42,10 @@ const mockComplaints = [
 
 const AdminAllComplaints = () => {
   return (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <h3 style={{ fontSize: 14, fontWeight: 700, color: '#2B2F33' }}>Every complaint</h3>
-        <span style={{
-          fontSize: 10, padding: '2px 8px', borderRadius: 10, background: '#D7DEE6', color: '#6B7280',
-        }}>
-          All departments
-        </span>
+    <div className="page">
+      <div className="sec-head">
+        <h3>Every complaint</h3>
+        <span className="tag">All departments</span>
       </div>
 
       <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
@@ -85,28 +81,12 @@ const AdminAllComplaints = () => {
               <td><b>{c.title}</b></td>
               <td>{c.citizen}</td>
               <td>
-                <span style={{
-                  background: '#E3E9F0',
-                  color: '#3B5066',
-                  fontSize: 11,
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  padding: '2px 9px',
-                  borderRadius: 10,
-                }}>
+                <span className="chip-inline" style={{ background: '#E3E9F0', color: '#3B5066' }}>
                   {c.department}
                 </span>
               </td>
               <td>
-                <span style={{
-                  background: '#E3E9F0',
-                  color: '#3B5066',
-                  fontSize: 11,
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  padding: '2px 9px',
-                  borderRadius: 10,
-                }}>
+                <span className="chip-inline" style={{ background: '#E3E9F0', color: '#3B5066' }}>
                   {c.category}
                 </span>
               </td>
@@ -124,7 +104,7 @@ const AdminAllComplaints = () => {
         </tbody>
       </table>
 
-      <div style={{ marginTop: 10, fontSize: 11, color: '#6B7280' }}>
+      <div style={{ marginTop: 10, fontSize: 11, color: 'var(--muted)' }}>
         Administrators can see complaints across all departments.
       </div>
     </div>

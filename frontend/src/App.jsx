@@ -21,6 +21,10 @@ import Profile from './pages/Profile';
 
 const AuthLayout = () => {
   const { user } = useAuth();
+  const home =
+    user.role === 'OFFICER' ? '/officer/queue'
+    : user.role === 'ADMIN' ? '/admin/overview'
+    : '/citizen/dashboard';
 
   return (
     <div>
@@ -29,6 +33,9 @@ const AuthLayout = () => {
         {(user.role === 'CITIZEN' || user.role === 'OFFICER') && <Sidebar />}
         <main className="main">
           <Routes>
+            {/* Signed-in landing: go to the role's home screen */}
+            <Route path="/" element={<Navigate to={home} replace />} />
+
             {/* Citizen */}
             <Route
               path="/citizen/dashboard"

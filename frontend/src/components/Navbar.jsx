@@ -2,6 +2,13 @@ import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
 
+const CloseIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M18 6 6 18"></path>
+    <path d="M6 6l12 12"></path>
+  </svg>
+);
+
 const Navbar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
@@ -33,7 +40,7 @@ const Navbar = () => {
 
   return (
     <>
-      <nav className="navbar">
+      <nav className="navbar navbar-auth">
         <div className="brand">
           <div className="dot"></div>
           Smart Grievance Redressal
@@ -75,7 +82,7 @@ const Navbar = () => {
             onClick={() => setMobileOpen(false)}
             style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: '#6B7280' }}
           >
-            ✕
+          <CloseIcon />
           </button>
         </div>
         <ul>

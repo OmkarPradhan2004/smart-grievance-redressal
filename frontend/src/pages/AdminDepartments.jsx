@@ -20,26 +20,18 @@ const AdminDepartments = () => {
   ];
 
   return (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <h3 style={{ fontSize: 14, fontWeight: 700, color: '#2B2F33' }}>Manage reference data</h3>
-        <span style={{
-          fontSize: 10, padding: '2px 8px', borderRadius: 10, background: '#D7DEE6', color: '#6B7280',
-        }}>
-          Auto-assignment mapping
-        </span>
+    <div className="page">
+      <div className="sec-head">
+        <h3>Manage reference data</h3>
+        <span className="tag">Auto-assignment mapping</span>
       </div>
 
-      <div style={{ display: 'flex', gap: 14 }}>
-        <div style={{ flex: '0 0 480px' }}>
-          <div style={{ marginBottom: 22 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-              <h3 style={{ fontSize: 14, fontWeight: 700, color: '#2B2F33' }}>Departments</h3>
-              <span style={{
-                fontSize: 10, padding: '2px 8px', borderRadius: 10, background: '#D7DEE6', color: '#6B7280',
-              }}>
-                List
-              </span>
+      <div className="admin-cols">
+        <div>
+          <div className="ab-section" style={{ marginBottom: 22 }}>
+            <div className="sec-head">
+              <h3>Departments</h3>
+              <span className="tag">List</span>
             </div>
             <table style={{ fontSize: 12 }}>
               <thead>
@@ -53,7 +45,7 @@ const AdminDepartments = () => {
                   <tr key={dept}>
                     <td>{dept}</td>
                     <td>
-                      <Link style={{ color: '#1B4D89', fontSize: 11, fontWeight: 600, textDecoration: 'none' }} to="#">
+                      <Link className="link" to="#" style={{ color: 'var(--primary)', fontSize: 11, fontWeight: 600, textDecoration: 'none' }}>
                         Edit
                       </Link>
                     </td>
@@ -67,15 +59,11 @@ const AdminDepartments = () => {
           </div>
         </div>
 
-        <div style={{ flex: 1 }}>
-          <div style={{ marginBottom: 22 }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-              <h3 style={{ fontSize: 14, fontWeight: 700, color: '#2B2F33' }}>Categories</h3>
-              <span style={{
-                fontSize: 10, padding: '2px 8px', borderRadius: 10, background: '#D7DEE6', color: '#6B7280',
-              }}>
-                Each maps to a department
-              </span>
+        <div>
+          <div className="ab-section" style={{ marginBottom: 22 }}>
+            <div className="sec-head">
+              <h3>Categories</h3>
+              <span className="tag">Each maps to a department</span>
             </div>
             <table style={{ fontSize: 12 }}>
               <thead>
@@ -91,7 +79,7 @@ const AdminDepartments = () => {
                     <td>{cat.category}</td>
                     <td>{cat.department}</td>
                     <td>
-                      <Link style={{ color: '#1B4D89', fontSize: 11, fontWeight: 600, textDecoration: 'none' }} to="#">
+                      <Link className="link" to="#" style={{ color: 'var(--primary)', fontSize: 11, fontWeight: 600, textDecoration: 'none' }}>
                         Edit
                       </Link>
                     </td>
@@ -102,7 +90,7 @@ const AdminDepartments = () => {
             <div style={{ marginTop: 10 }}>
               <button className="btn btn-primary btn-sm">+ Add category</button>
             </div>
-            <div style={{ marginTop: 8, fontSize: 11, color: '#6B7280' }}>
+            <div style={{ marginTop: 8, fontSize: 11, color: 'var(--muted)' }}>
               Category-to-department mapping drives auto-assignment.
             </div>
           </div>

@@ -29,57 +29,38 @@ const ComplaintDetail = () => {
   ];
 
   return (
-    <div style={{ display: 'flex', gap: 14 }}>
-      <div style={{ flex: '0 0 540px' }}>
-        <div
-          style={{
-            background: '#fff',
-            border: '1px solid #D7DEE6',
-            borderRadius: 7,
-            padding: 14,
-            marginBottom: 12,
-            display: 'flex',
-            alignItems: 'flex-start',
-            justifyContent: 'space-between',
-            gap: 12,
-            flexWrap: 'wrap',
-          }}
-        >
-          <div>
-            <h4 style={{ fontSize: 16, fontWeight: 700, marginBottom: 3 }}>
-              {complaint.title}
-            </h4>
-            <div style={{ fontSize: 11, color: '#6B7280', marginBottom: 3 }}>
-              Category: {complaint.category}
+    <div className="two-col">
+      <div>
+        <div className="card compact">
+          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', marginBottom: 8 }}>
+            <div>
+              <h4 style={{ fontSize: 16, fontWeight: 700, marginBottom: 3, color: 'var(--text)' }}>
+                {complaint.title}
+              </h4>
+              <div className="meta">Category: {complaint.category}</div>
+              <div className="meta">Location: {complaint.location}</div>
+              <div className="meta">Filed: {complaint.filed}</div>
             </div>
-            <div style={{ fontSize: 11, color: '#6B7280', marginBottom: 3 }}>
-              Location: {complaint.location}
-            </div>
-            <div style={{ fontSize: 11, color: '#6B7280' }}>
-              Filed: {complaint.filed}
-            </div>
+            <StatusBadge status={complaint.status} />
           </div>
-          <StatusBadge status={complaint.status} />
           <div style={{ flex: 1, minWidth: 0 }}>
-            <p style={{ fontSize: 12, color: '#2B2F33', marginBottom: 8 }}>
+            <p style={{ fontSize: 12, color: 'var(--text)', marginBottom: 8 }}>
               {complaint.description}
             </p>
-            <div style={{ fontSize: 11, color: '#6B7280', fontWeight: 600, marginBottom: 8 }}>
+            <div style={{ fontSize: 11, color: 'var(--muted)', fontWeight: 600, marginBottom: 8 }}>
               Attached files:
             </div>
-            <div
-              style={{
-                border: '1px dashed #D7DEE6',
-                borderRadius: 6,
-                padding: 8,
-                background: '#FAFBFC',
-              }}
-            >
+            <div style={{
+              border: '1px dashed var(--border)',
+              borderRadius: 6,
+              padding: 8,
+              background: '#FAFBFC',
+            }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: 9 }}>
-                <span style={{ fontSize: 22, color: '#6B7280' }}>&#8593;</span>
+                <span style={{ fontSize: 22, color: 'var(--muted)' }}>&#8593;</span>
                 <div>
                   <div style={{ fontWeight: 600, fontSize: 12 }}>{complaint.documents[0].name}</div>
-                  <div style={{ fontSize: 10, color: '#6B7280' }}>
+                  <div style={{ fontSize: 10, color: 'var(--muted)' }}>
                     {complaint.documents[0].type} &bull; {complaint.documents[0].size}
                   </div>
                 </div>
@@ -89,14 +70,12 @@ const ComplaintDetail = () => {
         </div>
       </div>
 
-      <div style={{ flex: 1 }}>
+      <div>
         <div style={{ marginBottom: 12 }}>
-          <h3 style={{ fontSize: 14, fontWeight: 700, color: '#2B2F33', marginBottom: 3 }}>Status history</h3>
-          <span style={{
-            fontSize: 10, padding: '2px 8px', borderRadius: 10, background: '#D7DEE6', color: '#6B7280',
-          }}>
-            Timeline
-          </span>
+          <div className="sec-head">
+            <h3>Status history</h3>
+            <span className="tag">Timeline</span>
+          </div>
         </div>
         <StatusTimeline history={history} />
       </div>

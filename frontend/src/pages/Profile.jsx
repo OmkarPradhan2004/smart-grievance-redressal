@@ -10,30 +10,13 @@ const Profile = () => {
   });
 
   return (
-    <div style={{ maxWidth: '520px', margin: '0 auto' }}>
-      <div
-        style={{
-          background: '#fff',
-          border: '1px solid #D7DEE6',
-          borderRadius: 7,
-          padding: 22,
-          textAlign: 'center',
-          marginBottom: 18,
-        }}
-      >
-        <div
-          style={{
-            width: 64,
-            height: 64,
-            borderRadius: '50%',
-            background: '#EEF2F6',
-            margin: '0 auto 10px',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: '#1B4D89',
-          }}
-        >
+    <div className="page single">
+      <div className="card compact" style={{ textAlign: 'center', padding: '22px 18px' }}>
+        <div style={{
+          width: 64, height: 64, borderRadius: '50%', background: '#EEF2F6',
+          margin: '0 auto 10px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          color: 'var(--primary)',
+        }}>
           <svg
             width="24"
             height="24"
@@ -49,10 +32,10 @@ const Profile = () => {
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
         </div>
-        <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 3 }}>
+        <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 3, color: 'var(--text)' }}>
           {user?.name}
         </div>
-        <div style={{ fontSize: 12, color: '#6B7280', marginBottom: 5 }}>
+        <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 5 }}>
           {user?.email}
         </div>
         <span style={{
@@ -70,9 +53,9 @@ const Profile = () => {
         </span>
       </div>
 
-      <form noValidate>
-        <div style={{ marginBottom: 16 }}>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#2B2F33' }}>
+      <form className="form" style={{ marginTop: 18 }} noValidate>
+        <div className="form-row">
+          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
             Full name
           </label>
           <input
@@ -82,8 +65,8 @@ const Profile = () => {
             onChange={(e) => setForm({ ...form, name: e.target.value })}
           />
         </div>
-        <div style={{ marginBottom: 16 }}>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#2B2F33' }}>
+        <div className="form-row">
+          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
             Email
           </label>
           <input
@@ -93,8 +76,8 @@ const Profile = () => {
             onChange={(e) => setForm({ ...form, email: e.target.value })}
           />
         </div>
-        <div style={{ marginBottom: 16 }}>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#2B2F33' }}>
+        <div className="form-row">
+          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
             Change password
           </label>
           <input
@@ -104,7 +87,7 @@ const Profile = () => {
             value={form.password}
             onChange={(e) => setForm({ ...form, password: e.target.value })}
           />
-          <div style={{ fontSize: 11, color: '#6B7280', marginTop: 3 }}>
+          <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 3 }}>
             Leave blank to keep current password.
           </div>
         </div>
@@ -117,7 +100,7 @@ const Profile = () => {
         <button
           onClick={() => {}}
           className="btn btn-ghost"
-          style={{ textDecoration: 'none' }}
+          style={{ textDecoration: 'none', color: 'var(--muted)' }}
         >
           Sign out
         </button>

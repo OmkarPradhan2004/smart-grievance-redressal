@@ -29,17 +29,13 @@ const AdminEscalations = () => {
   };
 
   return (
-    <div>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <h3 style={{ fontSize: 14, fontWeight: 700, color: '#2B2F33' }}>Overdue complaints</h3>
-        <span style={{
-          fontSize: 10, padding: '2px 8px', borderRadius: 10, background: '#D7DEE6', color: '#6B7280',
-        }}>
-          Past SLA
-        </span>
+    <div className="page">
+      <div className="sec-head">
+        <h3>Overdue complaints</h3>
+        <span className="tag">Past SLA</span>
       </div>
 
-      <p style={{ fontSize: 12, color: '#6B7280', marginBottom: 12 }}>
+      <p style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 12 }}>
         Complaints past the response deadline are listed below. Escalate with a reason.
       </p>
 
@@ -59,18 +55,10 @@ const AdminEscalations = () => {
               <td>
                 <b>{c.title}</b>
                 <br />
-                <span style={{ fontSize: 11, color: '#6B7280' }}>{c.overdue}</span>
+                <span style={{ fontSize: 11, color: 'var(--muted)' }}>{c.overdue}</span>
               </td>
               <td>
-                <span style={{
-                  background: '#FBF3DC',
-                  color: '#8A5A00',
-                  fontSize: 11,
-                  fontWeight: 700,
-                  textTransform: 'uppercase',
-                  padding: '2px 9px',
-                  borderRadius: 10,
-                }}>
+                <span className="chip-inline" style={{ background: '#FBF3DC', color: '#8A5A00' }}>
                   {c.department}
                 </span>
               </td>
@@ -92,24 +80,16 @@ const AdminEscalations = () => {
       </table>
 
       {showDialog && selectedComplaint && (
-        <div
-          style={{
-            marginTop: 20,
-            border: '1px dashed #D7DEE6',
-            borderRadius: 7,
-            padding: 14,
-            background: '#FDF6F6',
-          }}
-        >
-          <div style={{ fontSize: 12, fontWeight: 700, color: '#C0392B', marginBottom: 5 }}>
+        <div className="panel" style={{ marginTop: 20 }}>
+          <div style={{ fontSize: 12, fontWeight: 700, color: 'var(--danger)', marginBottom: 5 }}>
             Escalate complaint (example)
           </div>
-          <div style={{ fontSize: 11, color: '#2B2F33', marginBottom: 8 }}>
+          <div style={{ fontSize: 11, color: 'var(--text)', marginBottom: 8 }}>
             {selectedComplaint.title}
           </div>
           <div style={{ marginBottom: 10 }}>
-            <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#2B2F33' }}>
-              Reason <span style={{ color: '#C0392B', marginLeft: 1 }}>*</span>
+            <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
+              Reason <span className="req">*</span>
             </label>
             <textarea
               className="form-control"
@@ -131,7 +111,7 @@ const AdminEscalations = () => {
               Cancel
             </button>
           </div>
-          <div style={{ marginTop: 8, fontSize: 11, color: '#6B7280' }}>
+          <div style={{ marginTop: 8, fontSize: 11, color: 'var(--muted)' }}>
             Reason saved with admin name and timestamp.
           </div>
         </div>

@@ -30,11 +30,11 @@ const NewComplaint = () => {
   };
 
   return (
-    <div style={{ maxWidth: '640px', margin: '0 auto' }}>
+    <div className="page wide">
       <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <h3 style={{ fontSize: 14, fontWeight: 700, color: '#2B2F33' }}>Register a complaint</h3>
+        <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>Register a complaint</h3>
         <span style={{
-          fontSize: 10, padding: '2px 8px', borderRadius: 10, background: '#D7DEE6', color: '#6B7280',
+          fontSize: 10, padding: '2px 8px', borderRadius: 10, background: 'var(--border)', color: 'var(--muted)',
         }}>
           Form
         </span>
@@ -42,8 +42,8 @@ const NewComplaint = () => {
 
       <form onSubmit={handleSubmit} noValidate>
         <div style={{ marginBottom: 16 }}>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#2B2F33' }}>
-            Title <span style={{ color: '#C0392B', marginLeft: 1 }}>*</span>
+          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
+            Title <span style={{ color: 'var(--danger)', marginLeft: 1 }}>*</span>
           </label>
           <input
             type="text"
@@ -55,8 +55,8 @@ const NewComplaint = () => {
         </div>
 
         <div style={{ marginBottom: 16 }}>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#2B2F33' }}>
-            Description <span style={{ color: '#C0392B', marginLeft: 1 }}>*</span>
+          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
+            Description <span style={{ color: 'var(--danger)', marginLeft: 1 }}>*</span>
           </label>
           <textarea
             className="form-control"
@@ -70,8 +70,8 @@ const NewComplaint = () => {
         <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
           <div style={{ flex: 1 }}>
             <div style={{ marginBottom: 16 }}>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#2B2F33' }}>
-                Category <span style={{ color: '#C0392B', marginLeft: 1 }}>*</span>
+              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
+                Category <span style={{ color: 'var(--danger)', marginLeft: 1 }}>*</span>
               </label>
               <div style={{ position: 'relative' }}>
                 <select
@@ -86,15 +86,15 @@ const NewComplaint = () => {
                   ))}
                 </select>
               </div>
-              <div style={{ fontSize: 11, color: '#6B7280', marginTop: 3 }}>
+              <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 3 }}>
                 Department is assigned automatically from the category.
               </div>
             </div>
           </div>
           <div style={{ flex: 1 }}>
             <div style={{ marginBottom: 16 }}>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#2B2F33' }}>
-                Location <span style={{ color: '#C0392B', marginLeft: 1 }}>*</span>
+              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
+                Location <span style={{ color: 'var(--danger)', marginLeft: 1 }}>*</span>
               </label>
               <input
                 type="text"
@@ -108,8 +108,8 @@ const NewComplaint = () => {
         </div>
 
         <div style={{ marginBottom: 16 }}>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: '#2B2F33' }}>
-            Upload documents <span style={{ color: '#C0392B', marginLeft: 1 }}>*</span>
+          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
+            Upload documents <span style={{ color: 'var(--danger)', marginLeft: 1 }}>*</span>
           </label>
           <FileUpload onFileSelect={(f) => setForm({ ...form, file: f })} />
         </div>
@@ -119,7 +119,7 @@ const NewComplaint = () => {
         </button>
       </form>
 
-      <div style={{ marginTop: 12, fontSize: 11, color: '#6B7280' }}>
+      <div style={{ marginTop: 12, fontSize: 11, color: 'var(--muted)' }}>
         The department is assigned automatically based on the category you select.
       </div>
     </div>
