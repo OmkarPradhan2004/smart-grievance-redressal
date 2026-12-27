@@ -11,10 +11,10 @@ const Profile = () => {
 
   return (
     <div className="page single">
-      <div className="card compact" style={{ textAlign: 'center', padding: '22px 18px' }}>
+      <div className="card compact" style={{ padding: '22px 18px', display: 'flex', alignItems: 'center', gap: 16 }}>
         <div style={{
           width: 64, height: 64, borderRadius: '50%', background: '#EEF2F6',
-          margin: '0 auto 10px', display: 'flex', alignItems: 'center', justifyContent: 'center',
+          display: 'flex', alignItems: 'center', justifyContent: 'center',
           color: 'var(--primary)',
         }}>
           <svg
@@ -32,25 +32,27 @@ const Profile = () => {
             <circle cx="12" cy="7" r="4"></circle>
           </svg>
         </div>
-        <div style={{ fontSize: 18, fontWeight: 700, marginBottom: 3, color: 'var(--text)' }}>
-          {user?.name}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 6 }}>
+          <div style={{ fontSize: 18, fontWeight: 700, color: 'var(--text)' }}>
+            {user?.name}
+          </div>
+          <div style={{ fontSize: 12, color: 'var(--muted)' }}>
+            {user?.email}
+          </div>
+          <span style={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            padding: '2px 9px',
+            borderRadius: 11,
+            background: '#E3E9F0',
+            color: '#3B5066',
+            fontSize: 11,
+            fontWeight: 700,
+            textTransform: 'uppercase',
+          }}>
+            {user?.role}
+          </span>
         </div>
-        <div style={{ fontSize: 12, color: 'var(--muted)', marginBottom: 5 }}>
-          {user?.email}
-        </div>
-        <span style={{
-          display: 'inline-flex',
-          alignItems: 'center',
-          padding: '2px 9px',
-          borderRadius: 11,
-          background: '#E3E9F0',
-          color: '#3B5066',
-          fontSize: 11,
-          fontWeight: 700,
-          textTransform: 'uppercase',
-        }}>
-          {user?.role}
-        </span>
       </div>
 
       <form className="form" style={{ marginTop: 18 }} noValidate>

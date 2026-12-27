@@ -33,6 +33,14 @@ const ProfileIcon = () => (
   </svg>
 );
 
+const LogOutIcon = () => (
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
+    <polyline points="16 17 21 12 16 7"></polyline>
+    <line x1="21" y1="12" x2="9" y2="12"></line>
+  </svg>
+);
+
 const Sidebar = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
@@ -76,7 +84,7 @@ const Sidebar = () => {
             </Link>
           </li>
         ))}
-        <li style={{ marginTop: 20 }}>
+        <li style={{ borderTop: '1px solid var(--border)', marginTop: 8, paddingTop: 8 }}>
           <button
             onClick={handleSignOut}
             className="sidebar-link"
@@ -84,7 +92,7 @@ const Sidebar = () => {
               textDecoration: 'none',
               display: 'flex',
               alignItems: 'center',
-              gap: 10,
+              gap: 'var(--space-2)',
               padding: '10px 14px',
               borderRadius: 5,
               color: '#6B7280',
@@ -97,7 +105,7 @@ const Sidebar = () => {
               textAlign: 'left',
             }}
           >
-            <ProfileIcon />
+            <LogOutIcon />
             <span>Sign out</span>
           </button>
         </li>
