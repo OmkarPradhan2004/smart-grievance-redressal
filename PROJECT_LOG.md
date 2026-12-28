@@ -4,7 +4,7 @@ Single source of truth for the project's live status and chronological history a
 
 ## Current Status
 
-- **Stage / Step:** **Stage 1 — Step 4 (React frontend build) complete, committed locally, and configured for Vercel (`frontend/vercel.json`).** Waiting on GitHub `origin` remote URL to push before importing into Vercel. Stage 2 (Java Spring Boot + PostgreSQL backend) has **not** started.
+- **Stage / Step:** **Stage 1 — Step 4 (React frontend build) complete, pushed to GitHub (`main`), and ready to import into Vercel.** Stage 2 (Java Spring Boot + PostgreSQL backend) has **not** started.
 - **What's built so far:**
   - **Design & docs:** Approved static wireframes (`design/wireframes.html`), frontend spec (`docs/specs/frontend-spec.md`), React build plan (`docs/superpowers/plans/2026-12-25-frontend-react-build.md`), and source requirements under `Document for vibecoding/Markdown/`.
   - **Frontend (`frontend/`):** React 19 + Vite + React Router + plain CSS (no framework). All **14 screens** across all 3 roles are complete and working with `localStorage`-backed mock state (`DataContext`, `AuthContext`, `seedData.js`):
@@ -18,8 +18,9 @@ Single source of truth for the project's live status and chronological history a
   - **Running for presentation:** `npm run demo` (inside `frontend/`) is now the standard command for presenting to the supervisor/teachers — it runs `npm run build && npm run preview` so test-account shortcuts are always hidden. Use `npm run dev` for development (where shortcuts remain visible). See `frontend/README.md`.
   - **Demo accounts (client-side mock only, password `password123`; quick-fill UI visible in `npm run dev`, hidden in `npm run demo` / production builds):** `citizen@demo.local` (`Ramesh Kumar`), `officer@demo.local` (`Prakash Mohanty`, Roads & Infrastructure), `admin@demo.local` (`Deepak Nayak`).
   - **Backend:** Not built yet. No `backend/` folder exists; API base URL is prepared in `frontend/.env.example`.
-- **Uncommitted changes:** None after commit (pending push once `origin` GitHub remote URL is added).
-- **Immediate next task:** Owner supplies the GitHub repository URL so `master` can be pushed to `origin`, then imports the repo on `vercel.com` with Root Directory set to `frontend`. Do **not** begin Stage 2 (`docs/backend-flow.md` + Spring Boot backend) until the owner explicitly approves Stage 1 as complete.
+- **Repository:** `https://github.com/OmkarPradhan2004/smart-grievance-redressal.git` (default branch: `main`, renamed from `master`).
+- **Uncommitted changes:** None.
+- **Immediate next task:** Import `https://github.com/OmkarPradhan2004/smart-grievance-redressal.git` on `vercel.com` with **Root Directory** set to `frontend` and deploy. Do **not** begin Stage 2 (`docs/backend-flow.md` + Spring Boot backend) until the owner explicitly approves Stage 1 as complete.
 
 ## Log
 
@@ -67,3 +68,8 @@ Single source of truth for the project's live status and chronological history a
 - What: Added `frontend/vercel.json` with a catch-all SPA rewrite to `/index.html` for React Router `BrowserRouter`, verified `npm run build` passes cleanly, and committed all Stage 1 frontend, docs, and config changes locally on `master`. No push occurred yet because no `origin` git remote is configured.
 - Why / context: Owner asked to commit, push to GitHub, and prepare for Vercel deployment with `frontend` as the project root directory; pausing push until the owner provides the GitHub repository URL.
 - Files touched: `frontend/vercel.json`, `PROJECT_LOG.md` (plus all pending Stage 1 files staged and committed)
+
+### 2026-12-28 14:51 - [Antigravity 2.0]
+- What: Added GitHub remote `origin` (`https://github.com/OmkarPradhan2004/smart-grievance-redressal.git`), renamed local branch `master` to `main` to match GitHub's default branch, and pushed `main` to GitHub. Project is now ready to import into Vercel (Root Directory: `frontend`).
+- Why / context: Owner provided the GitHub repository URL and asked to keep a single clean default branch matching GitHub (`main`) before Vercel deployment.
+- Files touched: `PROJECT_LOG.md` (git remote/branch setup and push)
