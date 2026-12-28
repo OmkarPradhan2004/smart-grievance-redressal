@@ -1,16 +1,22 @@
-# React + Vite
+# Smart Grievance Redressal — Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+React 19 + Vite frontend for the Smart Grievance Redressal and Complaint Management System (B.Tech 8th Semester Major Project, GIET University, Gunupur).
 
-Currently, two official plugins are available:
+## Running this project
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Run these commands from inside the `frontend/` folder:
 
-## React Compiler
+- **`npm run dev`** — Starts the local Vite development server (`http://localhost:5173`) with hot reload. The **"Local test accounts"** quick-login buttons (Citizen, Officer, Admin) **are visible** on the Login screen in this mode so you can test roles quickly during development.
+- **`npm run demo`** — Builds the production bundle and starts the local preview server (`npm run build && npm run preview`). The **"Local test accounts"** quick-login buttons are **hidden and stripped from the build**. Use this command whenever presenting to your supervisor, teachers, or evaluators.
+- **`npm run build`** — Creates the production build inside `dist/`.
+- **`npm run lint`** — Runs `oxlint` across the frontend source files.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### Local accounts (Stage 1 mock data)
 
-## Expanding the Oxlint configuration
+While the backend (Stage 2) is not connected yet, authentication uses local mock accounts stored in `src/data/seedData.js` (password: `password123`):
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+- Citizen: `citizen@demo.local`
+- Officer (Roads & Infrastructure): `officer@demo.local`
+- Admin: `admin@demo.local`
+
+Changes made during testing (new complaints, status updates, escalations, departments/categories) are saved in the browser's `localStorage`. Clear site data in browser DevTools to reset back to the initial sample data.

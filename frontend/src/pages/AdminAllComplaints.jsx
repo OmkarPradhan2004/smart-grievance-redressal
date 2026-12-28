@@ -1,112 +1,158 @@
+import { useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { useData } from '../context/DataContext';
+import DataTable from '../components/DataTable';
 import StatusBadge from '../components/StatusBadge';
-
-const mockComplaints = [
-  {
-    id: 201,
-    title: 'Pothole on Main Road near bus stop, Sector 4',
-    citizen: 'Ramesh Kumar',
-    department: 'Roads',
-    category: 'Roads',
-    status: 'UNDER_REVIEW',
-    filed: '12 Dec',
-  },
-  {
-    id: 202,
-    title: 'Water leakage near Municipal Office',
-    citizen: 'Suresh Mehta',
-    department: 'Water',
-    category: 'Water',
-    status: 'RESOLVED',
-    filed: '10 Dec',
-  },
-  {
-    id: 203,
-    title: 'Power outage in Ward 3',
-    citizen: 'Kiran Das',
-    department: 'Electricity',
-    category: 'Electricity',
-    status: 'ESCALATED',
-    filed: '08 Dec',
-  },
-  {
-    id: 204,
-    title: 'Garbage not collected on Park Avenue',
-    citizen: 'Lata Nair',
-    department: 'Sanitation',
-    category: 'Sanitation',
-    status: 'SUBMITTED',
-    filed: '07 Dec',
-  },
-];
+import { getChipClass, isComplaintOverdue, STATUS_OPTIONS } from '../utils/formatters';
 
 const AdminAllComplaints = () => {
+  const { complaints, departments, getDepartmentById, getCategoryById } = useData();
+  const [search, setSearch] = useState('');
+  const [statusFilter, setStatusFilter] = useState('ALL');
+  const [departmentFilter, setDepartmentFilter] = useState('ALL');
+
+  const rows = useMemo(() => {
+    const query = search.trim().toLowerCase();
+    return complaints
+      .filter((c) => statusFilter === 'ALL' || c.status === statusFilter)
+      .filter((c) => departmentFilter === 'ALL' || String(c.departmentId) === departmentFilter)
+      .filter((c) => {
+        if (!query) return true;
+        const dept = getDepartmentById(c.departmentId);
+        const cat = getCategoryById(c.categoryId);
+        return (
+          c.title.toLowerCase().includes(query) ||
+          c.citizenName.toLowerCase().includes(query) ||
+          c.location.toLowerCase().includes(query) ||
+          String(c.id).includes(query) ||
+          (dept?.name || '').toLowerCase().includes(query) ||
+          (cat?.name || '').toLowerCase().includes(query)
+        );
+      });
+  }, [complaints, search, statusFilter, departmentFilter, getDepartmentById, getCategoryById]);
+
+  const columns = [
+    {
+      key: 'title',
+      label: 'Complaint',
+      sortable: true,
+      render: (row) => {
+        const dept = getDepartmentById(row.departmentId);
+        const overdue = isComplaintOverdue(row, dept);
+        return (
+          <>
+            <strong>{row.title}</strong>
+            <span className={`table-sub ${overdue ? 'overdue' : ''}`}>
+              #{row.id} &middot; {row.location}
+              {overdue ? ' (past SLA)' : ''}
+            </span>
+          </>
+        );
+      },
+    },
+    {
+      key: 'citizenName',
+      label: 'Citizen',
+      sortable: true,
+    },
+    {
+      key: 'department',
+      label: 'Department',
+      sortable: true,
+      sortValue: (row) => getDepartmentById(row.departmentId)?.name || '',
+      render: (row) => {
+        const dept = getDepartmentById(row.departmentId);
+        return <span className={getChipClass(dept?.code)}>{dept?.shortName || 'General'}</span>;
+      },
+    },
+    {
+      key: 'category',
+      label: 'Category',
+      sortable: true,
+      sortValue: (row) => getCategoryById(row.categoryId)?.name || '',
+      render: (row) => getCategoryById(row.categoryId)?.name || 'Uncategorized',
+    },
+    {
+      key: 'status',
+      label: 'Status',
+      sortable: true,
+      render: (row) => <StatusBadge status={row.status} />,
+    },
+    {
+      key: 'filedDate',
+      label: 'Filed',
+      sortable: true,
+      render: (row) => row.history?.[0]?.date || row.filedDate,
+    },
+    {
+      key: 'action',
+      label: 'Action',
+      render: (row) => (
+        <Link to={`/admin/complaints/${row.id}`} className="link">
+          Open
+        </Link>
+      ),
+    },
+  ];
+
   return (
     <div className="page">
-      <div className="sec-head">
-        <h3>Every complaint</h3>
-        <span className="tag">All departments</span>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">All Complaints</h1>
+          <p className="page-subtitle">Cross-department register across the portal</p>
+        </div>
+        <span className="tag">{rows.length} shown</span>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, marginBottom: 12, flexWrap: 'wrap' }}>
+      <div className="filter-bar">
         <input
-          type="text"
-          className="form-control"
-          placeholder="Search…"
-          style={{ width: 240 }}
+          type="search"
+          className="form-control filter-search"
+          placeholder="Search complaint, citizen, ID"
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          aria-label="Search all complaints"
         />
-        <Link to="#" className="btn btn-outline btn-sm">
-          Filter by status
-        </Link>
-        <Link to="#" className="btn btn-outline btn-sm">
-          Filter by department
-        </Link>
+        <div className="select-wrap">
+          <select
+            className="form-control filter-select"
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            aria-label="Filter by status"
+          >
+            <option value="ALL">All statuses</option>
+            {STATUS_OPTIONS.map((opt) => (
+              <option key={opt.value} value={opt.value}>
+                {opt.label}
+              </option>
+            ))}
+          </select>
+        </div>
+        <div className="select-wrap">
+          <select
+            className="form-control filter-select"
+            value={departmentFilter}
+            onChange={(e) => setDepartmentFilter(e.target.value)}
+            aria-label="Filter by department"
+          >
+            <option value="ALL">All departments</option>
+            {departments.map((dept) => (
+              <option key={dept.id} value={String(dept.id)}>
+                {dept.name}
+              </option>
+            ))}
+          </select>
+        </div>
       </div>
 
-      <table>
-        <thead>
-          <tr>
-            <th>Complaint</th>
-            <th>Citizen</th>
-            <th style={{ width: '14%' }}>Department</th>
-            <th style={{ width: '14%' }}>Category</th>
-            <th style={{ width: '14%' }}>Status</th>
-            <th style={{ width: '14%' }}>Filed</th>
-            <th style={{ width: '11%' }}>Action</th>
-          </tr>
-        </thead>
-        <tbody>
-          {mockComplaints.map((c) => (
-            <tr key={c.id}>
-              <td><b>{c.title}</b></td>
-              <td>{c.citizen}</td>
-              <td>
-                <span className="chip-inline" style={{ background: '#E3E9F0', color: '#3B5066' }}>
-                  {c.department}
-                </span>
-              </td>
-              <td>
-                <span className="chip-inline" style={{ background: '#E3E9F0', color: '#3B5066' }}>
-                  {c.category}
-                </span>
-              </td>
-              <td>
-                <StatusBadge status={c.status} />
-              </td>
-              <td>{c.filed}</td>
-              <td>
-                <Link to="#" className="link">
-                  Open
-                </Link>
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      <div style={{ marginTop: 10, fontSize: 11, color: 'var(--muted)' }}>
-        Administrators can see complaints across all departments.
-      </div>
+      <DataTable
+        columns={columns}
+        rows={rows}
+        initialSort={{ key: 'filedDate', direction: 'desc' }}
+        emptyTitle="No complaints found"
+        emptyMessage="Adjust search or filter criteria to see more records."
+      />
     </div>
   );
 };

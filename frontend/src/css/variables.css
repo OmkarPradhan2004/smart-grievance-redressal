@@ -1,6 +1,5 @@
 /* Design system tokens — from approved wireframes (04_UIUX_Design_Brief.md) */
 
-/* Global box sizing so widths are predictable everywhere */
 *,
 *::before,
 *::after {
@@ -8,7 +7,7 @@
 }
 
 :root {
-  /* Colors */
+  /* Core palette */
   --primary: #1B4D89;        /* Civic Blue */
   --primary-hover: #153f6e;
   --secondary: #1D7A74;      /* Teal */
@@ -21,37 +20,69 @@
   --border: #D7DEE6;
   --card: #FFFFFF;
   --sidebar: #FFFFFF;
+  --white: #FFFFFF;
+
+  /* Surface & semantic tint colors */
+  --surface-subtle: #FAFBFC;
+  --surface-head: #EEF2F6;
+  --surface-active: #E3E9F0;
+  --surface-hover: #F7F9FB;
+  --surface-table-head: #F4F7FA;
+  --surface-outline-hover: #EEF4FA;
+  --hero-tint: #E9EFF7;
+
+  --info-bg: #E3E9F0;
+  --info-text: #2F4358;
+  --teal-bg: #E7F0EF;
+  --teal-text: #156A62;
+  --warning-bg: #FBF3DC;
+  --warning-badge-bg: #F6E7C7;
+  --warning-text: #8A5A00;
+  --success-bg: #D8F0E2;
+  --success-text: #1F6B44;
+  --danger-bg: #FADBD6;
+  --danger-soft-bg: #FDECEC;
+  --danger-drop-bg: #FDEDED;
+  --danger-text: #9C2B1E;
+  --purple-bg: #F1E7F3;
+  --purple-text: #6A3D9A;
+
+  /* Typography */
+  --font-family: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans', Helvetica, Arial, sans-serif;
+  --fs-xs: 11px;
+  --fs-sm: 12px;
+  --fs-base: 14px;
+  --fs-md: 16px;
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 28px;
 
   /* Spacing (8px grid) */
   --space-1: 8px;
   --space-2: 16px;
   --space-3: 24px;
-  --space-3-5: 24px;
   --space-4: 32px;
 
   /* Border radius */
   --radius: 8px;
   --radius-sm: 6px;
+  --radius-md: 10px;
   --radius-pill: 12px;
   --radius-circle: 50%;
 
-  /* Shadows */
+  /* Shadows & focus rings */
   --shadow: 0 1px 3px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.06);
   --shadow-lg: 0 10px 25px rgba(0, 0, 0, 0.1);
+  --focus-ring: 0 0 0 3px rgba(27, 77, 137, 0.2);
 
   /* Layout */
   --maxw: 1200px;
   --sidebar-width: 230px;
   --container-padding: 20px;
 
-  /* Breakpoints */
-  --bp-mobile: 480px;
-  --bp-tablet: 768px;
-  --bp-desktop: 1024px;
-
   /* Z-index */
   --z-navbar: 10;
+  --z-mobile-menu: 20;
   --z-toast: 50;
   --z-modal: 100;
-  --z-mobile-menu: 20;
 }

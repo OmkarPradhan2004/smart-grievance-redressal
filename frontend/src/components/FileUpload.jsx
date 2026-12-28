@@ -1,58 +1,125 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
+import { formatFileSize } from '../utils/formatters';
+import { CloseIcon, FileIcon, UploadIcon } from './Icons';
 
-const ALLOWED_TYPES = ['.pdf', '.jpg', '.jpeg', '.png'];
+const ALLOWED_EXTENSIONS = ['.pdf', '.jpg', '.jpeg', '.png'];
+const ALLOWED_MIME_TYPES = ['application/pdf', 'image/jpeg', 'image/png'];
 const MAX_SIZE_MB = 5;
 
-const FileUpload = ({ onFileSelect }) => {
-  const [file, setFile] = useState(null);
-  const [error, setError] = useState(null);
+const FileUpload = ({ file, onFileSelect, error: externalError }) => {
+  const inputRef = useRef(null);
+  const [dragging, setDragging] = useState(false);
+  const [validationError, setValidationError] = useState(null);
 
-  const handleFileChange = (e) => {
-    const selectedFile = e.target.files[0];
+  const validateAndSet = (selectedFile) => {
     if (!selectedFile) {
-      setFile(null);
-      setError(null);
+      setValidationError(null);
+      onFileSelect(null);
       return;
     }
 
-    const ext = selectedFile.name.substring(selectedFile.name.lastIndexOf('.')).toLowerCase();
-    if (!ALLOWED_TYPES.includes(ext)) {
-      setError('Invalid file type. Please upload PDF, JPG, or PNG.');
-      setFile(null);
+    const dotIndex = selectedFile.name.lastIndexOf('.');
+    const ext = dotIndex >= 0 ? selectedFile.name.substring(dotIndex).toLowerCase() : '';
+    const hasValidExt = ALLOWED_EXTENSIONS.includes(ext);
+    const hasValidMime = !selectedFile.type || ALLOWED_MIME_TYPES.includes(selectedFile.type);
+
+    if (!hasValidExt || !hasValidMime) {
+      setValidationError('Invalid file type. Upload a PDF, JPG, or PNG file.');
+      onFileSelect(null);
+      if (inputRef.current) inputRef.current.value = '';
       return;
     }
 
     if (selectedFile.size > MAX_SIZE_MB * 1024 * 1024) {
-      setError(`File exceeds ${MAX_SIZE_MB} MB limit.`);
-      setFile(null);
+      setValidationError(`File exceeds the ${MAX_SIZE_MB} MB limit.`);
+      onFileSelect(null);
+      if (inputRef.current) inputRef.current.value = '';
       return;
     }
 
-    setError(null);
-    setFile(selectedFile);
+    setValidationError(null);
     onFileSelect(selectedFile);
   };
+
+  const handleChange = (e) => {
+    validateAndSet(e.target.files?.[0] || null);
+  };
+
+  const handleDrop = (e) => {
+    e.preventDefault();
+    setDragging(false);
+    validateAndSet(e.dataTransfer.files?.[0] || null);
+  };
+
+  const handleKeyDown = (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      inputRef.current?.click();
+    }
+  };
+
+  const handleRemove = (e) => {
+    e.stopPropagation();
+    setValidationError(null);
+    onFileSelect(null);
+    if (inputRef.current) inputRef.current.value = '';
+  };
+
+  const displayError = validationError || externalError;
 
   return (
     <div>
       <div
-        className={`dropzone ${error ? 'invalid' : ''}`}
-        onClick={() => document.getElementById('file-input').click()}
+        role="button"
+        tabIndex={0}
+        className={`dropzone ${dragging ? 'dragging' : ''} ${displayError ? 'invalid' : ''}`}
+        onClick={() => inputRef.current?.click()}
+        onKeyDown={handleKeyDown}
+        onDragOver={(e) => {
+          e.preventDefault();
+          setDragging(true);
+        }}
+        onDragLeave={() => setDragging(false)}
+        onDrop={handleDrop}
+        aria-label="Upload supporting document"
       >
-        <span className="dz-icon">&#8593;</span>
-        <span className="dz-name">
-          {file ? file.name : 'Choose file (PDF / JPG / PNG, max 5 MB)'}
+        <span className="dz-icon">
+          <UploadIcon />
         </span>
+        <span className="dz-name">
+          Drop a file here, or click to browse
+        </span>
+        <span className="dz-sub">Accepted: PDF, JPG, PNG up to {MAX_SIZE_MB} MB</span>
         <input
-          id="file-input"
+          ref={inputRef}
           type="file"
-          className="form-control file"
-          style={{ position: 'absolute', left: -9999 }}
+          className="dz-input-hidden"
           accept=".pdf,.jpg,.jpeg,.png"
-          onChange={handleFileChange}
+          onChange={handleChange}
         />
-        {error && <div className="dz-err">{error}</div>}
+        {displayError && <div className="dz-err">{displayError}</div>}
       </div>
+
+      {file && (
+        <div className="dz-file-row">
+          <div className="dz-file-info">
+            <span className="file-chip-icon">
+              <FileIcon size={16} />
+            </span>
+            <span>{file.name}</span>
+            <span className="file-chip-meta">({formatFileSize(file.size)})</span>
+          </div>
+          <button
+            type="button"
+            className="btn btn-ghost btn-sm"
+            onClick={handleRemove}
+            aria-label="Remove selected file"
+          >
+            <CloseIcon size={14} />
+            Remove
+          </button>
+        </div>
+      )}
     </div>
   );
 };

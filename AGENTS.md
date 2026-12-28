@@ -32,11 +32,21 @@
 5. Only after a clean `/ship` report, propose a deployment plan (where, how, cost — free-tier options like Render/Railway/Neon are fine for an academic demo) and wait for approval before deploying anything.
 
 ## Workflow
-1. New feature: use the brainstorming skill, write a short spec in docs/specs/, then a plan. Wait for approval.
-2. Build one small task at a time. Write the test first, then the code.
-3. Never say "done" without running tests and showing the output.
-4. Bug: find the root cause (systematic-debugging) before changing code.
-5. Commit after each passing task. Never push or deploy without asking.
+1. **Read `PROJECT_LOG.md` first at the start of every session**, before any other work, so you know the live status and recent decisions. **Before ending every session or every distinct piece of work**, update `PROJECT_LOG.md`: rewrite `## Current Status` in place if the project state changed, and append a dated entry under `## Log` for **everything** — any code change (even a one-line CSS fix), every planning/design decision (even discussion-only), and every piece of owner feedback and how it was acted on. Use this exact format:
+
+   ```markdown
+   ### YYYY-MM-DD HH:MM - [tool name, e.g. opencode / Antigravity 2.0]
+   - What: <one or two sentences, plain language>
+   - Why / context: <the request, problem, or discussion that led to this>
+   - Files touched: <path(s), or "none - discussion only">
+   ```
+
+   This standing rule applies automatically in every session across `opencode`, `Antigravity 2.0`, and any other tool — do not wait to be asked.
+2. New feature: use the brainstorming skill, write a short spec in docs/specs/, then a plan. Wait for approval.
+3. Build one small task at a time. Write the test first, then the code.
+4. Never say "done" without running tests and showing the output.
+5. Bug: find the root cause (systematic-debugging) before changing code.
+6. Commit after each passing task. Never push or deploy without asking.
 
 ## Security (applies to every feature)
 - Before coding, list who could misuse the feature and how to stop it. Put this in the spec.

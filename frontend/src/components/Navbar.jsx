@@ -1,121 +1,129 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext';
+import { CloseIcon, MenuIcon } from './Icons';
 
-const CloseIcon = () => (
-  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M18 6 6 18"></path>
-    <path d="M6 6l12 12"></path>
-  </svg>
-);
+const ROLE_LINKS = {
+  CITIZEN: [
+    { path: '/citizen/dashboard', label: 'Dashboard', end: true },
+    { path: '/citizen/complaints', label: 'My Complaints', end: true },
+    { path: '/citizen/complaints/new', label: 'New Complaint', end: true },
+  ],
+  OFFICER: [
+    { path: '/officer/queue', label: 'Department Queue', end: false },
+  ],
+  ADMIN: [
+    { path: '/admin/overview', label: 'Overview', end: true },
+    { path: '/admin/complaints', label: 'All Complaints', end: false },
+    { path: '/admin/escalations', label: 'Escalations', end: true },
+    { path: '/admin/departments', label: 'Departments & Categories', end: true },
+  ],
+};
 
 const Navbar = () => {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  const links = ROLE_LINKS[user?.role] || [];
+  const homePath =
+    user?.role === 'OFFICER' ? '/officer/queue'
+    : user?.role === 'ADMIN' ? '/admin/overview'
+    : '/citizen/dashboard';
+
   const handleLogout = () => {
-    logout();
     setMobileOpen(false);
-    navigate('/login');
+    navigate('/login', { replace: true });
+    logout();
   };
-
-  const roleLinks = {
-    CITIZEN: [
-      { path: '/citizen/dashboard', label: 'Dashboard' },
-      { path: '/citizen/complaints/new', label: 'New Complaint' },
-    ],
-    OFFICER: [
-      { path: '/officer/queue', label: 'Department Queue' },
-    ],
-    ADMIN: [
-      { path: '/admin/overview', label: 'Overview' },
-      { path: '/admin/complaints', label: 'All Complaints' },
-      { path: '/admin/escalations', label: 'Escalations' },
-      { path: '/admin/departments', label: 'Departments & Categories' },
-    ],
-  };
-
-  const links = roleLinks[user?.role] || [];
 
   return (
     <>
-      <nav className="navbar navbar-auth">
-        <div className="brand">
-          <div className="dot"></div>
+      <nav className="navbar navbar-auth" aria-label="Main navigation">
+        <NavLink to={homePath} className="brand">
+          <span className="dot" aria-hidden="true" />
           Smart Grievance Redressal
-        </div>
+        </NavLink>
+
         <div className="nav-right">
           {links.map((link) => (
-            <Link key={link.path} to={link.path} className="nav-item">
+            <NavLink
+              key={link.path}
+              to={link.path}
+              end={link.end}
+              className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
+            >
               {link.label}
-            </Link>
+            </NavLink>
           ))}
-          <Link to="/profile" className="nav-item">
-            Profile
-          </Link>
-          <button
-            onClick={handleLogout}
-            className="nav-item"
-            style={{ background: 'none', border: 'none', cursor: 'pointer', color: 'inherit', padding: 0, font: 'inherit' }}
+          <NavLink
+            to="/profile"
+            className={({ isActive }) => `nav-item ${isActive ? 'active' : ''}`}
           >
+            Profile
+          </NavLink>
+          <button type="button" onClick={handleLogout} className="nav-item">
             Sign out
           </button>
           <span className="user-chip">
             {user?.name} &middot; <b>{user?.role}</b>
           </span>
           <button
+            type="button"
             className="mobile-menu-toggle"
-            onClick={() => setMobileOpen(!mobileOpen)}
-            aria-label="Toggle menu"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-label="Open navigation menu"
+            aria-expanded={mobileOpen}
           >
-            ≡
+            <MenuIcon />
           </button>
         </div>
       </nav>
 
-      <div className={`mobile-nav-overlay ${mobileOpen ? 'open' : ''}`} onClick={() => setMobileOpen(false)} />
-      <nav className={`mobile-nav ${mobileOpen ? 'open' : ''}`}>
+      <div
+        className={`mobile-nav-overlay ${mobileOpen ? 'open' : ''}`}
+        onClick={() => setMobileOpen(false)}
+        aria-hidden="true"
+      />
+      <nav
+        className={`mobile-nav ${mobileOpen ? 'open' : ''}`}
+        aria-label="Mobile navigation"
+      >
         <div className="mobile-nav-close">
-          <div style={{ fontWeight: 700, fontSize: 14, color: '#2B2F33' }}>Menu</div>
+          <div className="mobile-nav-title">Menu</div>
           <button
+            type="button"
+            className="mobile-nav-close-btn"
             onClick={() => setMobileOpen(false)}
-            style={{ background: 'none', border: 'none', cursor: 'pointer', fontSize: 20, color: '#6B7280' }}
+            aria-label="Close navigation menu"
           >
-          <CloseIcon />
+            <CloseIcon />
           </button>
         </div>
         <ul>
           {links.map((link) => (
             <li key={link.path}>
-              <Link
+              <NavLink
                 to={link.path}
+                end={link.end}
                 onClick={() => setMobileOpen(false)}
-                className={mobileOpen ? '' : ''}
-                style={{ textDecoration: 'none', display: 'block', width: '100%' }}
+                className={({ isActive }) => (isActive ? 'active' : '')}
               >
                 {link.label}
-              </Link>
+              </NavLink>
             </li>
           ))}
           <li>
-            <Link
+            <NavLink
               to="/profile"
               onClick={() => setMobileOpen(false)}
-              style={{ textDecoration: 'none', display: 'block', width: '100%' }}
+              className={({ isActive }) => (isActive ? 'active' : '')}
             >
               Profile
-            </Link>
+            </NavLink>
           </li>
           <li>
-            <button
-              onClick={handleLogout}
-              style={{
-                background: 'none', border: 'none', cursor: 'pointer', fontSize: 14,
-                fontWeight: 500, width: '100%', textAlign: 'left', color: '#6B7280',
-                display: 'flex', alignItems: 'center', gap: 10, padding: '10px 12px',
-              }}
-            >
+            <button type="button" className="mobile-nav-btn" onClick={handleLogout}>
               Sign out
             </button>
           </li>

@@ -1,126 +1,172 @@
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
+import { useData } from '../context/DataContext';
+import { useToast } from '../context/ToastContext';
 import FileUpload from '../components/FileUpload';
-
-const CATEGORIES = [
-  'Water Leakage - Water Supply',
-  'Pothole - Roads & Infrastructure',
-  'Power Outage - Electricity',
-  'Garbage Not Collected - Sanitation',
-  'Street Light Not Working - Street Lighting',
-];
+import { ArrowLeftIcon } from '../components/Icons';
 
 const NewComplaint = () => {
+  const { user } = useAuth();
+  const { categories, getDepartmentById, createComplaint } = useData();
+  const { showToast } = useToast();
+  const navigate = useNavigate();
+
   const [form, setForm] = useState({
     title: '',
     description: '',
-    category: CATEGORIES[0],
+    categoryId: categories[0]?.id ? String(categories[0].id) : '',
     location: '',
     file: null,
   });
-  const navigate = useNavigate();
+  const [errors, setErrors] = useState({});
+
+  const selectedCategory = categories.find((c) => String(c.id) === String(form.categoryId));
+  const assignedDepartment = selectedCategory ? getDepartmentById(selectedCategory.departmentId) : null;
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (!form.title || !form.description || !form.location) {
-      alert('Please fill in all required fields.');
-      return;
-    }
-    navigate('/citizen/dashboard');
+    const nextErrors = {};
+
+    if (!form.title.trim()) nextErrors.title = 'Enter a short title for the complaint.';
+    if (!form.description.trim()) nextErrors.description = 'Describe what happened.';
+    if (!form.categoryId) nextErrors.categoryId = 'Select a category.';
+    if (!form.location.trim()) nextErrors.location = 'Enter the location or landmark.';
+    if (!form.file) nextErrors.file = 'Attach one supporting PDF, JPG, or PNG file.';
+
+    setErrors(nextErrors);
+    if (Object.keys(nextErrors).length > 0) return;
+
+    const { complaint, department } = createComplaint({
+      title: form.title,
+      description: form.description,
+      categoryId: form.categoryId,
+      location: form.location,
+      file: form.file,
+      citizen: user,
+    });
+
+    showToast(
+      `Complaint #${complaint.id} filed and routed to ${department?.name || 'the department'}.`,
+      'success',
+    );
+    navigate(`/citizen/complaints/${complaint.id}`);
   };
 
   return (
     <div className="page wide">
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12 }}>
-        <h3 style={{ fontSize: 14, fontWeight: 700, color: 'var(--text)' }}>Register a complaint</h3>
-        <span style={{
-          fontSize: 10, padding: '2px 8px', borderRadius: 10, background: 'var(--border)', color: 'var(--muted)',
-        }}>
-          Form
-        </span>
+      <div className="page-header">
+        <div>
+          <h1 className="page-title">New Complaint Form</h1>
+          <p className="page-subtitle">Department assignment happens automatically from the selected category.</p>
+        </div>
+        <Link to="/citizen/dashboard" className="btn btn-ghost btn-sm">
+          <ArrowLeftIcon />
+          Back
+        </Link>
       </div>
 
-      <form onSubmit={handleSubmit} noValidate>
-        <div style={{ marginBottom: 16 }}>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
-            Title <span style={{ color: 'var(--danger)', marginLeft: 1 }}>*</span>
-          </label>
-          <input
-            type="text"
-            className="form-control"
-            placeholder="e.g. pothole near bus stop"
-            value={form.title}
-            onChange={(e) => setForm({ ...form, title: e.target.value })}
-          />
-        </div>
+      <div className="panel">
+        <form onSubmit={handleSubmit} noValidate>
+          <div className="form-row">
+            <label htmlFor="complaint-title">
+              Title <span className="req">*</span>
+            </label>
+            <input
+              id="complaint-title"
+              type="text"
+              className="form-control"
+              placeholder="e.g. Pothole near bus stop"
+              value={form.title}
+              onChange={(e) => setForm({ ...form, title: e.target.value })}
+            />
+            {errors.title && <div className="error">{errors.title}</div>}
+          </div>
 
-        <div style={{ marginBottom: 16 }}>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
-            Description <span style={{ color: 'var(--danger)', marginLeft: 1 }}>*</span>
-          </label>
-          <textarea
-            className="form-control"
-            rows={4}
-            placeholder="What happened and where?"
-            value={form.description}
-            onChange={(e) => setForm({ ...form, description: e.target.value })}
-          />
-        </div>
+          <div className="form-row">
+            <label htmlFor="complaint-description">
+              Description <span className="req">*</span>
+            </label>
+            <textarea
+              id="complaint-description"
+              className="form-control"
+              rows={4}
+              placeholder="Describe the issue and how long it has been occurring"
+              value={form.description}
+              onChange={(e) => setForm({ ...form, description: e.target.value })}
+            />
+            {errors.description && <div className="error">{errors.description}</div>}
+          </div>
 
-        <div style={{ display: 'flex', gap: 14, alignItems: 'flex-start' }}>
-          <div style={{ flex: 1 }}>
-            <div style={{ marginBottom: 16 }}>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
-                Category <span style={{ color: 'var(--danger)', marginLeft: 1 }}>*</span>
+          <div className="form-grid">
+            <div className="form-row">
+              <label htmlFor="complaint-category">
+                Category <span className="req">*</span>
               </label>
-              <div style={{ position: 'relative' }}>
+              <div className="select-wrap">
                 <select
+                  id="complaint-category"
                   className="form-control"
-                  value={form.category}
-                  onChange={(e) => setForm({ ...form, category: e.target.value })}
+                  value={form.categoryId}
+                  onChange={(e) => setForm({ ...form, categoryId: e.target.value })}
                 >
-                  {CATEGORIES.map((cat) => (
-                    <option key={cat} value={cat}>
-                      {cat}
-                    </option>
-                  ))}
+                  {categories.map((cat) => {
+                    const dept = getDepartmentById(cat.departmentId);
+                    return (
+                      <option key={cat.id} value={cat.id}>
+                        {cat.name} ({dept?.shortName || 'Unassigned'})
+                      </option>
+                    );
+                  })}
                 </select>
               </div>
-              <div style={{ fontSize: 11, color: 'var(--muted)', marginTop: 3 }}>
-                Department is assigned automatically from the category.
-              </div>
+              {assignedDepartment && (
+                <div className="hint">
+                  Routes to: <strong>{assignedDepartment.name}</strong> (SLA: {assignedDepartment.slaDays} days)
+                </div>
+              )}
+              {errors.categoryId && <div className="error">{errors.categoryId}</div>}
             </div>
-          </div>
-          <div style={{ flex: 1 }}>
-            <div style={{ marginBottom: 16 }}>
-              <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
-                Location <span style={{ color: 'var(--danger)', marginLeft: 1 }}>*</span>
+
+            <div className="form-row">
+              <label htmlFor="complaint-location">
+                Location <span className="req">*</span>
               </label>
               <input
+                id="complaint-location"
                 type="text"
                 className="form-control"
                 placeholder="e.g. Sector 4, Main Road"
                 value={form.location}
                 onChange={(e) => setForm({ ...form, location: e.target.value })}
               />
+              {errors.location && <div className="error">{errors.location}</div>}
             </div>
           </div>
-        </div>
 
-        <div style={{ marginBottom: 16 }}>
-          <label style={{ display: 'block', fontSize: 12, fontWeight: 700, marginBottom: 5, color: 'var(--text)' }}>
-            Upload documents <span style={{ color: 'var(--danger)', marginLeft: 1 }}>*</span>
-          </label>
-          <FileUpload onFileSelect={(f) => setForm({ ...form, file: f })} />
-        </div>
+          <div className="form-row">
+            <label>
+              Upload documents <span className="req">*</span>
+            </label>
+            <FileUpload
+              file={form.file}
+              error={errors.file}
+              onFileSelect={(selected) => {
+                setForm((prev) => ({ ...prev, file: selected }));
+                if (selected) setErrors((prev) => ({ ...prev, file: null }));
+              }}
+            />
+          </div>
 
-        <button type="submit" className="btn btn-primary" style={{ width: '100%', padding: 11 }}>
-          Submit complaint
-        </button>
-      </form>
-
-      <div style={{ marginTop: 12, fontSize: 11, color: 'var(--muted)' }}>
-        The department is assigned automatically based on the category you select.
+          <div className="action-row">
+            <button type="submit" className="btn btn-primary btn-lg">
+              Submit complaint
+            </button>
+            <Link to="/citizen/dashboard" className="btn btn-ghost">
+              Cancel
+            </Link>
+          </div>
+        </form>
       </div>
     </div>
   );
