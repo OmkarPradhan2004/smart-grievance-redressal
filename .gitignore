@@ -9,8 +9,16 @@ __pycache__/
 .venv/
 *.log
 
-# Local internal documents and archive (kept on disk, excluded from public repo view)
+# Local internal documents and tooling (kept on disk, excluded from repo)
 Documents for printout/
 documents for claude/
 Document for vibecoding/
 frontend.zip
+.github/workflows/
+.opencode/
+design/
+docs/
+AGENTS.md
+PROJECT_LOG.md
+opencode.json
+setup-opencode.ps1
