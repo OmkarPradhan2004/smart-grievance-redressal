@@ -8,3 +8,9 @@ target/
 __pycache__/
 .venv/
 *.log
+
+# Local internal documents and archive (kept on disk, excluded from public repo view)
+Documents for printout/
+documents for claude/
+Document for vibecoding/
+frontend.zip

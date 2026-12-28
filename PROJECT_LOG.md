@@ -73,3 +73,8 @@ Single source of truth for the project's live status and chronological history a
 - What: Added GitHub remote `origin` (`https://github.com/OmkarPradhan2004/smart-grievance-redressal.git`), renamed local branch `master` to `main` to match GitHub's default branch, and pushed `main` to GitHub. Project is now ready to import into Vercel (Root Directory: `frontend`).
 - Why / context: Owner provided the GitHub repository URL and asked to keep a single clean default branch matching GitHub (`main`) before Vercel deployment.
 - Files touched: `PROJECT_LOG.md` (git remote/branch setup and push)
+
+### 2026-12-28 14:56 - [Antigravity 2.0]
+- What: Untracked `Documents for printout/`, `documents for claude/`, `Document for vibecoding/`, and `frontend.zip` from git using `git rm -r --cached` and added them to `.gitignore`. Kept `AGENTS.md`, `opencode.json`, `.opencode/`, and `PROJECT_LOG.md` tracked as requested, and confirmed all untracked items remain on local disk (and in earlier git history).
+- Why / context: Repository presentation cleanliness for supervisors, teachers, and recruiters browsing GitHub, without losing local files or breaking teammate setup.
+- Files touched: `.gitignore`, `PROJECT_LOG.md` (untracked 35 internal files from git index only)
